@@ -1,32 +1,41 @@
 # Arniduo
 
-Ordinateur de bord de fusée sur plaque d'essai (sans PCB) : Arduino Nano, module carte SD, BMP280, MPU6050 (accéléromètre/gyro) et un MOSFET pour commander une charge 7,4 V.
+Ordinateur de bord de fusée sur plaque d'essai (sans PCB) : Arduino Nano, module carte SD, BMP280, MPU6050, servomoteur (D5) et LED témoin (D3).
 
-*English: flight computer for a model rocket on a perfboard — Arduino Nano, SD module, BMP280, MPU6050 and a MOSFET output. Logs altitude, speed and IMU data to serial and `log.csv`.*
+*English: flight computer for a model rocket on a perfboard — Arduino Nano, SD module, BMP280, MPU6050, a deployment servo and a status LED. Detects liftoff and apogee, logs to `vol.csv`.*
+
+## Fonctionnement
+
+1. Décollage : secousse puis altitude qui monte.
+2. Fenêtre d'éjection (7 à 17 s en vol, 2 à 20 s en test) : éjecte si le nez passe sous l'horizontale, ou si la fusée redescend presque en chute libre.
+3. Sinon, éjection forcée à la fin de la fenêtre.
+4. Éjection : le servo (360°) tourne 2 s, la LED s'allume.
 
 ## Avancement
 
-- [x] Schéma de câblage (`arniduo-v1/schema.html`)
-- [x] Test altitude + vitesse sur moniteur série et `log.csv` (SD)
-- [x] Orientation en quaternion (filtre de Mahony), enregistrée dans `log.csv`
-- [ ] Télémétrie ELRS : retirée de cet ordinateur (RP1 grillé), prévue pour le prochain ; l'ancien code est dans l'historique git (`896156a`)
-- [x] MPU6050 : accélération (mg) et gyro (°/s) dans `log.csv` et sur le moniteur (compilé, **pas encore testé en vrai**)
-- [ ] Test du MOSFET (en attente de la pièce)
-- [ ] Détection de l'apogée
-- [ ] Déclenchement de la charge
+- [x] Schéma de câblage (`arniduo-v1/schema.html`, sans le servo)
+- [x] Altitude, vitesse et inclinaison sur le moniteur série, enregistrement dans `vol.csv`
+- [x] Détection du décollage et de l'apogée (essais à la main en cours)
+- [ ] Test du servo en vrai
+- [ ] Réglage de la fenêtre avec le vrai moteur et la vraie masse
+- [ ] MOSFET (plus tard)
+- [ ] Télémétrie ELRS : retirée (RP1 grillé), ancien code dans l'historique git (`896156a`)
 
 ## Contenu
 
 | Dossier | Rôle |
 |---|---|
 | `arniduo-v1/schema.html`, `schema.svg` | Schéma et tableaux de branchement |
-| `arniduo-v1/test_log/` | Projet PlatformIO de test (Nano, BMP280, MPU6050, SD) |
+| `arniduo-v1/arniduo code/` | Code de l'ordinateur de bord (PlatformIO : Nano, BMP280, MPU6050, SD, apogée) ; `simulation/vol.cpp` règle la fenêtre |
 
 ## Utilisation
 
-1. Ouvrir `arniduo-v1/test_log/` dans VS Code avec PlatformIO.
-2. Upload, puis moniteur série à 115200. Après le vol, lire `log.csv` sur la carte SD.
+1. Ouvrir `arniduo-v1/arniduo code/` dans VS Code avec PlatformIO.
+2. Envoyer l'environnement `banc` (test à la main) ou `nano` (vol), puis moniteur série à 115200.
+3. Laisser la carte debout et immobile jusqu'à `PRET`.
+
+Branchements du servo : signal sur D5, rouge sur 5V, noir sur GND (condensateur 470 µF conseillé).
 
 ## Sécurité
 
-La sortie MOSFET peut commander un allumeur : interrupteur d'armement, pull-down 100 kΩ sur la grille, allumeur branché en dernier, test avec une LED d'abord.
+Code pas encore validé en vol. Tester au sol avec l'environnement `banc`, et ne jamais compter dessus comme seul système de récupération.

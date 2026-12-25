@@ -15,7 +15,7 @@
 </head>
 <body>
 <h1>Arniduo v1 — ordinateur de bord</h1>
-<p>Arduino Nano + module carte SD + BMP280 + MOSFET de puissance, montés sur plaque d'essai (pas de PCB).</p>
+<p>Arduino Nano + module carte SD + BMP280 + MPU6050 (accéléromètre/gyro) + MOSFET de puissance, montés sur plaque d'essai (pas de PCB).</p>
 
 <img src="schema.svg" alt="Schéma de connexions">
 
@@ -33,6 +33,13 @@
 <tr><td>VCC</td><td>3V3</td></tr><tr><td>GND</td><td>GND</td></tr>
 <tr><td>SDA</td><td>A4</td></tr><tr><td>SCL</td><td>A5</td></tr>
 <tr><td>CSB</td><td>3V3</td></tr><tr><td>SDO</td><td>GND (0x76) / 3V3 (0x77)</td></tr></table>
+</div>
+<div>
+<h2>MPU6050 (I²C, module GY-521)</h2>
+<table><tr><th>MPU6050</th><th>Nano</th></tr>
+<tr><td>VCC</td><td>3V3</td></tr><tr><td>GND</td><td>GND</td></tr>
+<tr><td>SDA</td><td>A4 (même fil que le BMP280)</td></tr><tr><td>SCL</td><td>A5 (même fil que le BMP280)</td></tr>
+<tr><td>AD0</td><td>GND (adresse 0x68)</td></tr><tr><td>INT</td><td>non branché</td></tr></table>
 </div>
 <div>
 <h2>MOSFET IRLZ44N</h2>
@@ -78,6 +85,7 @@
 <ul>
   <li><code>SD.begin(10)</code> — carte en FAT32</li>
   <li><code>bmp.begin(0x76)</code> — sinon essayer <code>0x77</code></li>
+  <li>MPU6050 : le programme s'arrête avec « MPU6050 introuvable » si le capteur ne répond pas à <code>0x68</code> (AD0 à 3V3 = <code>0x69</code>)</li>
   <li><code>pinMode(3, OUTPUT); digitalWrite(3, HIGH);</code> — la charge test doit s'allumer</li>
 </ul>
 </body>

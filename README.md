@@ -1,14 +1,15 @@
 # Arniduo
 
-Ordinateur de bord de fusée sur plaque d'essai (sans PCB) : Arduino Nano, module carte SD, BMP280 et un MOSFET pour commander une charge 7,4 V.
+Ordinateur de bord de fusée sur plaque d'essai (sans PCB) : Arduino Nano, module carte SD, BMP280, MPU6050 (accéléromètre/gyro) et un MOSFET pour commander une charge 7,4 V.
 
-*English: flight computer for a model rocket on a perfboard — Arduino Nano, SD module, BMP280 and a MOSFET output. Logs altitude and speed to serial and `log.csv`.*
+*English: flight computer for a model rocket on a perfboard — Arduino Nano, SD module, BMP280, MPU6050 and a MOSFET output. Logs altitude, speed and IMU data to serial and `log.csv`.*
 
 ## Avancement
 
 - [x] Schéma de câblage (`arniduo-v1/schema.html`)
 - [x] Test altitude + vitesse sur moniteur série et `log.csv` (SD)
 - [x] Télémétrie ELRS descendante (altitude + vitesse, code compilé, **pas encore testé en vrai**)
+- [x] MPU6050 : accélération (mg) et gyro (°/s) dans `log.csv` et sur le moniteur (compilé, **pas encore testé en vrai**)
 - [ ] Test du MOSFET (en attente de la pièce)
 - [ ] Détection de l'apogée
 - [ ] Déclenchement de la charge
@@ -18,7 +19,7 @@ Ordinateur de bord de fusée sur plaque d'essai (sans PCB) : Arduino Nano, modul
 | Dossier | Rôle |
 |---|---|
 | `arniduo-v1/schema.html`, `schema.svg` | Schéma et tableaux de branchement |
-| `arniduo-v1/test_log/` | Projet PlatformIO de test (Nano, BMP280, SD) |
+| `arniduo-v1/test_log/` | Projet PlatformIO de test (Nano, BMP280, MPU6050, SD) |
 
 ## Utilisation
 

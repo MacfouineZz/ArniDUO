@@ -47,6 +47,19 @@
     <line x1="560" y1="280" x2="720" y2="280" stroke="#111"/>
   </g>
 
+  <!-- ===== MPU6050 (I2C partagé avec le BMP280) ===== -->
+  <rect x="720" y="50" width="160" height="66" rx="6" fill="#f1f5f9" stroke="#333" stroke-width="2"/>
+  <text x="800" y="44" font-size="14" font-weight="bold" text-anchor="middle" fill="#111">MPU6050</text>
+  <g stroke="#16a34a" stroke-width="2.5" fill="none">
+    <path d="M650 190 V92 H720"/>
+    <path d="M630 220 V196 a6 6 0 0 0 0 -12 V70 H720"/>
+  </g>
+  <circle cx="650" cy="190" r="4" fill="#16a34a"/>
+  <circle cx="630" cy="220" r="4" fill="#16a34a"/>
+  <text x="730" y="74" font-size="13" fill="#111">SCL</text>
+  <text x="730" y="96" font-size="13" fill="#111">SDA</text>
+  <text x="730" y="110" font-size="10" fill="#555">VCC 3V3, AD0 GND</text>
+
   <!-- ===== Rail +7,4 V ===== -->
   <g stroke="#b91c1c" stroke-width="3.5" fill="none">
     <path d="M130 560 V470 H760"/>
@@ -153,7 +166,7 @@
   <!-- ===== Légende ===== -->
   <g font-size="12" fill="#111" stroke-width="3">
     <line x1="30" y1="735" x2="60" y2="735" stroke="#2563eb"/><text x="66" y="739">SPI (carte SD)</text>
-    <line x1="170" y1="735" x2="200" y2="735" stroke="#16a34a"/><text x="206" y="739">I²C (BMP280)</text>
+    <line x1="170" y1="735" x2="200" y2="735" stroke="#16a34a"/><text x="206" y="739">I²C</text>
     <line x1="300" y1="735" x2="330" y2="735" stroke="#dc2626"/><text x="336" y="739">5 V</text>
     <line x1="385" y1="735" x2="415" y2="735" stroke="#f59e0b"/><text x="421" y="739">3,3 V</text>
     <line x1="480" y1="735" x2="510" y2="735" stroke="#b91c1c"/><text x="516" y="739">+7,4 V batterie</text>

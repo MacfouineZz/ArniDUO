@@ -1,7 +1,5 @@
 #include <Arduino.h>
-// Arniduo v1 - test : altitude + vitesse + acceleration/gyro (MPU6050) + orientation (quaternion) -> log.csv sur SD, et au choix :
-//   env "nano"      : affichage sur le moniteur serie (115200)
-//   env "nano_elrs" : telemetrie CRSF (400000 bauds) vers un RadioMaster RP1 branche sur D1
+// Arniduo v1 - test : altitude + vitesse + acceleration/gyro (MPU6050) + orientation (quaternion) -> log.csv sur SD et moniteur serie (115200)
 // Branchements : SD CS=D10 (MOSI D11, MISO D12, SCK D13) | BMP280 + MPU6050 (0x68) SDA=A4, SCL=A5
 #include <Wire.h>
 #include <SD.h>
@@ -18,19 +16,6 @@ uint32_t tPrec, uPrec;
 float imu[6];                      // acceleration x y z (mg), gyro x y z (deg/s)
 float gb[3], gp[3];                 // biais du gyro (mesure au demarrage, puis suivi a l'arret), gyro precedent
 float q[4] = {1, 0, 0, 0};          // orientation (quaternion w x y z) : carte -> monde, monte dans n'importe quel sens
-
-#ifdef ELRS
-// Trame CRSF : 0xC8, longueur, type, n valeurs (int16), CRC8 (polynome 0xD5)
-void crsf(uint8_t type, const int16_t *v, uint8_t n) {
-  uint8_t f[12] = {0xC8, uint8_t(2 * n + 2), type}, c = 3 + 2 * n;
-  for (uint8_t i = 0; i < n; i++) { f[3 + 2 * i] = v[i] >> 8; f[4 + 2 * i] = v[i]; }
-  for (uint8_t i = 2; i < c; i++) {
-    f[c] ^= f[i];
-    for (uint8_t b = 0; b < 8; b++) f[c] = f[c] & 0x80 ? (f[c] << 1) ^ 0xD5 : f[c] << 1;
-  }
-  Serial.write(f, c + 1);
-}
-#endif
 
 void mpuEcrire(uint8_t reg, uint8_t v) {
   Wire.beginTransmission(MPU);
@@ -79,18 +64,6 @@ void filtre(float dt, float k) {
 }
 
 void ecrire(uint32_t t, float temp, float pa, float alt) {
-#ifdef ELRS
-  static uint8_t k;                                       // orientation a chaque tour + 1 autre trame
-  int16_t o[4];                                           // orientation : quaternion x 10000
-  for (uint8_t i = 0; i < 4; i++) o[i] = q[i] * 10000;
-  crsf(0x1E, o, 4);
-  int16_t a[3] = {int16_t(alt * 10 + 10000)};             // altitude : dm + 10000
-  switch (k++ % 3) {
-    case 0: crsf(0x09, a, 1); break;
-    case 1: a[0] = vitesse * 100; crsf(0x07, a, 1); break;   // vitesse verticale : cm/s
-    default: for (uint8_t i = 0; i < 3; i++) a[i] = imu[i]; crsf(0x1F, a, 3);   // acceleration : mg
-  }
-#else
   Serial.print(F("temps "));    Serial.print(t);          Serial.print(F(" ms | "));
   Serial.print(F("altitude ")); Serial.print(alt, 2);     Serial.print(F(" m | "));
   Serial.print(F("vitesse "));  Serial.print(vitesse, 2); Serial.print(F(" m/s | "));
@@ -104,7 +77,6 @@ void ecrire(uint32_t t, float temp, float pa, float alt) {
   Serial.print(F(" dps | quaternion"));
   for (uint8_t i = 0; i < 4; i++) { Serial.print(' '); Serial.print(q[i], 3); }
   Serial.println();
-#endif
   fichier.print(t);       fichier.print(',');
   fichier.print(temp, 1); fichier.print(',');
   fichier.print(pa, 0);   fichier.print(',');
@@ -122,11 +94,7 @@ void arret(const __FlashStringHelper *msg) {
 }
 
 void setup() {
-#ifdef ELRS
-  Serial.begin(400000);
-#else
   Serial.begin(115200);
-#endif
   if (!bmp.begin(0x76)) arret(F("BMP280 introuvable (essaie 0x77)"));
   Wire.beginTransmission(MPU);
   if (Wire.endTransmission()) arret(F("MPU6050 introuvable (essaie 0x69)"));
@@ -152,7 +120,7 @@ void setup() {
 }
 
 void loop() {
-  uint32_t u = micros();                      // gyro/orientation en continu, journal/envoi a 10 Hz
+  uint32_t u = micros();                      // gyro/orientation en continu, journal a 10 Hz
   float dt = (u - uPrec) * 1e-6;
   uPrec = u;
   mpuLire();

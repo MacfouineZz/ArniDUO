@@ -8,7 +8,8 @@ Ordinateur de bord de fusée sur plaque d'essai (sans PCB) : Arduino Nano, modul
 
 - [x] Schéma de câblage (`arniduo-v1/schema.html`)
 - [x] Test altitude + vitesse sur moniteur série et `log.csv` (SD)
-- [x] Télémétrie ELRS descendante (altitude + vitesse, code compilé, **pas encore testé en vrai**)
+- [x] Orientation en quaternion (filtre de Mahony), enregistrée dans `log.csv`
+- [ ] Télémétrie ELRS : retirée de cet ordinateur (RP1 grillé), prévue pour le prochain ; l'ancien code est dans l'historique git (`896156a`)
 - [x] MPU6050 : accélération (mg) et gyro (°/s) dans `log.csv` et sur le moniteur (compilé, **pas encore testé en vrai**)
 - [ ] Test du MOSFET (en attente de la pièce)
 - [ ] Détection de l'apogée
@@ -24,8 +25,7 @@ Ordinateur de bord de fusée sur plaque d'essai (sans PCB) : Arduino Nano, modul
 ## Utilisation
 
 1. Ouvrir `arniduo-v1/test_log/` dans VS Code avec PlatformIO.
-2. Env `nano` : Upload, puis moniteur série à 115200.
-3. Env `nano_elrs` : télémétrie CRSF à 400000 bauds vers un RadioMaster RP1 sur D1 (voir `schema.html`). Plus de moniteur série ; débrancher D1 pour téléverser. Le RP1 reçoit les trames sur son pad RX (TX libre) ; même version ELRS et même phrase d'association que le TX au sol ; affichage avec `site_telemetrie.py` du projet télémétrie ELRS.
+2. Upload, puis moniteur série à 115200. Après le vol, lire `log.csv` sur la carte SD.
 
 ## Sécurité
 

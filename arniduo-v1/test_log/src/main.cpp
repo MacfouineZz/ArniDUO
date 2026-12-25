@@ -95,6 +95,8 @@ void arret(const __FlashStringHelper *msg) {
 
 void setup() {
   Serial.begin(115200);
+  Wire.begin();
+  Wire.setWireTimeout(3000, true);            // bus I2C bloque : erreur au lieu de rester fige
   if (!bmp.begin(0x76)) arret(F("BMP280 introuvable (essaie 0x77)"));
   Wire.beginTransmission(MPU);
   if (Wire.endTransmission()) arret(F("MPU6050 introuvable (essaie 0x69)"));

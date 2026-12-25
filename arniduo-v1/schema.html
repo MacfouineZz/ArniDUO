@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Arniduo v1 — ordinateur de bord</title>
+<style>
+  body { font-family: Helvetica, Arial, sans-serif; max-width: 1000px; margin: 20px auto; padding: 0 16px; color: #111; }
+  img { width: 100%; border: 1px solid #ddd; border-radius: 8px; }
+  table { border-collapse: collapse; margin: 8px 0 20px; }
+  td, th { border: 1px solid #ccc; padding: 4px 12px; text-align: left; }
+  th { background: #f1f5f9; }
+  .warn { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 8px 14px; }
+  .cols { display: flex; gap: 32px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<h1>Arniduo v1 — ordinateur de bord</h1>
+<p>Arduino Nano + module carte SD + BMP280 + MOSFET de puissance, montés sur plaque d'essai (pas de PCB).</p>
+
+<img src="schema.svg" alt="Schéma de connexions">
+
+<div class="cols">
+<div>
+<h2>Carte SD (SPI)</h2>
+<table><tr><th>Module SD</th><th>Nano</th></tr>
+<tr><td>VCC</td><td>5V</td></tr><tr><td>GND</td><td>GND</td></tr>
+<tr><td>MOSI</td><td>D11</td></tr><tr><td>MISO</td><td>D12</td></tr>
+<tr><td>SCK</td><td>D13</td></tr><tr><td>CS</td><td>D10</td></tr></table>
+</div>
+<div>
+<h2>BMP280 (I²C)</h2>
+<table><tr><th>BMP280</th><th>Nano</th></tr>
+<tr><td>VCC</td><td>3V3</td></tr><tr><td>GND</td><td>GND</td></tr>
+<tr><td>SDA</td><td>A4</td></tr><tr><td>SCL</td><td>A5</td></tr>
+<tr><td>CSB</td><td>3V3</td></tr><tr><td>SDO</td><td>GND (0x76) / 3V3 (0x77)</td></tr></table>
+</div>
+<div>
+<h2>MOSFET IRLZ44N</h2>
+<table><tr><th>Broche</th><th>Connexion</th></tr>
+<tr><td>Gate</td><td>D3 via 220 Ω, + 100 kΩ vers GND</td></tr>
+<tr><td>Drain</td><td>borne − de la charge</td></tr>
+<tr><td>Source</td><td>GND commun</td></tr>
+<tr><td>Charge +</td><td>+7,4 V (après interrupteur/fusible)</td></tr></table>
+</div>
+</div>
+
+<h2>Alimentation</h2>
+<ul>
+  <li>Batterie 7,4 V + → interrupteur + fusible 3 A → <b>VIN</b> du Nano et borne + de la charge.</li>
+  <li>Batterie − → <b>GND</b> commun (Nano, SD, BMP280, source du MOSFET).</li>
+  <li>Condensateur 100 µF entre 5V et GND près du module SD.</li>
+  <li>Fil ≥ 0,5 mm² (AWG20) pour le chemin batterie → charge → MOSFET → GND.</li>
+</ul>
+
+<div class="warn">
+  <b>Sécurité (si la charge est un allumeur) :</b> garde la pull-down de 100 kΩ, ajoute un interrupteur d'armement,
+  branche l'allumeur en dernier et teste d'abord avec une LED + résistance 330 Ω.
+</div>
+
+<h2>Test rapide</h2>
+<ul>
+  <li><code>SD.begin(10)</code> — carte en FAT32</li>
+  <li><code>bmp.begin(0x76)</code> — sinon essayer <code>0x77</code></li>
+  <li><code>pinMode(3, OUTPUT); digitalWrite(3, HIGH);</code> — la charge test doit s'allumer</li>
+</ul>
+</body>
+</html>

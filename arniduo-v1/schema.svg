@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 770" width="960" height="770" font-family="Helvetica, Arial, sans-serif">
+  <rect width="960" height="770" fill="#ffffff"/>
+  <text x="30" y="34" font-size="22" font-weight="bold" fill="#111">Arniduo v1 — ordinateur de bord : schéma de connexions</text>
+
+  <!-- ===== Boîtes ===== -->
+  <g stroke="#333" stroke-width="2" fill="#f1f5f9">
+    <rect x="60" y="150" width="160" height="220" rx="6"/>
+    <rect x="380" y="150" width="180" height="300" rx="8" fill="#dbeafe"/>
+    <rect x="720" y="150" width="160" height="220" rx="6"/>
+    <rect x="60" y="560" width="140" height="80" rx="6" fill="#fef3c7"/>
+    <rect x="710" y="500" width="100" height="40" rx="6" fill="#fee2e2"/>
+    <rect x="700" y="570" width="120" height="80" rx="6" fill="#ede9fe"/>
+  </g>
+  <g font-size="14" font-weight="bold" fill="#111" text-anchor="middle">
+    <text x="140" y="140">Module carte SD</text>
+    <text x="470" y="140">Arduino Nano</text>
+    <text x="800" y="140">BMP280</text>
+    <text x="760" y="610" font-size="15">IRLZ44N</text>
+    <text x="760" y="528">CHARGE</text>
+    <text x="130" y="595">Batterie</text>
+    <text x="130" y="615">7,4 V (2S)</text>
+  </g>
+  <g font-size="11" fill="#555" text-anchor="middle">
+    <text x="760" y="626">MOSFET canal N</text>
+  </g>
+  <g font-size="11" fill="#555" text-anchor="end">
+    <text x="702" y="518">allumeur /</text>
+    <text x="702" y="532">LED test</text>
+  </g>
+
+  <!-- ===== Fils SPI (bleu) ===== -->
+  <g stroke="#2563eb" stroke-width="2.5" fill="none">
+    <line x1="220" y1="190" x2="380" y2="190"/>
+    <line x1="220" y1="220" x2="380" y2="220"/>
+    <line x1="220" y1="250" x2="380" y2="250"/>
+    <line x1="220" y1="280" x2="380" y2="280"/>
+  </g>
+  <!-- 5V (rouge) et GND (noir) côté SD -->
+  <line x1="220" y1="310" x2="380" y2="310" stroke="#dc2626" stroke-width="2.5"/>
+  <line x1="220" y1="340" x2="380" y2="340" stroke="#111" stroke-width="2.5"/>
+
+  <!-- ===== Fils I2C (vert) / 3V3 (orange) / GND côté BMP ===== -->
+  <g stroke-width="2.5">
+    <line x1="560" y1="190" x2="720" y2="190" stroke="#16a34a"/>
+    <line x1="560" y1="220" x2="720" y2="220" stroke="#16a34a"/>
+    <line x1="560" y1="250" x2="720" y2="250" stroke="#f59e0b"/>
+    <line x1="560" y1="280" x2="720" y2="280" stroke="#111"/>
+  </g>
+
+  <!-- ===== Rail +7,4 V ===== -->
+  <g stroke="#b91c1c" stroke-width="3.5" fill="none">
+    <path d="M130 560 V470 H760"/>
+    <line x1="430" y1="450" x2="430" y2="470"/>
+    <line x1="760" y1="470" x2="760" y2="500"/>
+    <line x1="760" y1="540" x2="760" y2="570"/>
+  </g>
+  <circle cx="430" cy="470" r="5" fill="#b91c1c"/>
+  <rect x="190" y="458" width="150" height="24" fill="#fff" stroke="#b91c1c" stroke-width="2" rx="4"/>
+  <text x="265" y="474" font-size="12" text-anchor="middle" fill="#111">Interrupteur + fusible 3 A</text>
+  <text x="140" y="462" font-size="12" font-weight="bold" fill="#b91c1c">+7,4 V</text>
+
+  <!-- ===== Rail GND ===== -->
+  <g stroke="#111" stroke-width="3.5" fill="none">
+    <path d="M130 640 V700 H760"/>
+    <path d="M520 450 V464 a6 6 0 0 1 0 12 V700"/>
+    <line x1="760" y1="650" x2="760" y2="700"/>
+  </g>
+  <circle cx="520" cy="700" r="5" fill="#111"/>
+  <text x="790" y="705" font-size="12" font-weight="bold" fill="#111">GND commun</text>
+
+  <!-- ===== Commande MOSFET D3 (violet) ===== -->
+  <g stroke="#9333ea" stroke-width="2.5" fill="none">
+    <path d="M560 350 H590 V464 a6 6 0 0 1 0 12 V610 H602"/>
+    <line x1="652" y1="610" x2="700" y2="610"/>
+    <line x1="676" y1="610" x2="676" y2="635"/>
+    <line x1="676" y1="671" x2="676" y2="700" stroke="#111"/>
+  </g>
+  <circle cx="676" cy="610" r="4" fill="#9333ea"/>
+  <circle cx="676" cy="700" r="4" fill="#111"/>
+  <rect x="602" y="598" width="50" height="24" fill="#fff" stroke="#9333ea" stroke-width="2" rx="3"/>
+  <text x="627" y="614" font-size="12" text-anchor="middle" fill="#111">220 Ω</text>
+  <rect x="668" y="635" width="16" height="36" fill="#fff" stroke="#9333ea" stroke-width="2" rx="3"/>
+  <text x="662" y="652" font-size="12" text-anchor="end" fill="#111">100 kΩ</text>
+  <text x="662" y="666" font-size="10" text-anchor="end" fill="#555">(pull-down)</text>
+
+  <!-- ===== Étiquettes de broches ===== -->
+  <g font-size="13" fill="#111">
+    <!-- SD -->
+    <text x="70" y="195">CS</text>
+    <text x="70" y="225">MOSI</text>
+    <text x="70" y="255">MISO</text>
+    <text x="70" y="285">SCK</text>
+    <text x="70" y="315">VCC</text>
+    <text x="70" y="345">GND</text>
+    <!-- Nano gauche -->
+    <text x="390" y="195">D10</text>
+    <text x="390" y="225">D11</text>
+    <text x="390" y="255">D12</text>
+    <text x="390" y="285">D13</text>
+    <text x="390" y="315">5V</text>
+    <text x="390" y="345">GND</text>
+    <!-- Nano droite -->
+    <g text-anchor="end">
+      <text x="550" y="195">A4</text>
+      <text x="550" y="225">A5</text>
+      <text x="550" y="255">3V3</text>
+      <text x="550" y="285">GND</text>
+      <text x="550" y="355">D3</text>
+    </g>
+    <!-- Nano bas -->
+    <text x="430" y="438" text-anchor="middle">VIN</text>
+    <text x="520" y="438" text-anchor="middle">GND</text>
+    <!-- BMP -->
+    <text x="730" y="195">SDA</text>
+    <text x="730" y="225">SCL</text>
+    <text x="730" y="255">VCC</text>
+    <text x="730" y="285">GND</text>
+    <!-- MOSFET -->
+    <text x="707" y="614" font-size="12" fill="#555">G</text>
+    <text x="756" y="586" font-size="12" fill="#555">D</text>
+    <text x="756" y="644" font-size="12" fill="#555">S</text>
+  </g>
+  <g font-size="11" fill="#555">
+    <text x="730" y="315">CSB → 3V3</text>
+    <text x="730" y="332">SDO → GND (adresse 0x76)</text>
+    <text x="730" y="349">SDO → 3V3 (adresse 0x77)</text>
+    <text x="70" y="395">+ condensateur 100 µF entre 5V et GND</text>
+    <text x="70" y="410">(près du module SD, évite les resets)</text>
+    <text x="820" y="515">Diode 1N4007</text>
+    <text x="820" y="530">en parallèle si</text>
+    <text x="820" y="545">moteur / relais</text>
+  </g>
+
+  <!-- ===== Légende ===== -->
+  <g font-size="12" fill="#111" stroke-width="3">
+    <line x1="30" y1="735" x2="60" y2="735" stroke="#2563eb"/><text x="66" y="739">SPI (carte SD)</text>
+    <line x1="170" y1="735" x2="200" y2="735" stroke="#16a34a"/><text x="206" y="739">I²C (BMP280)</text>
+    <line x1="300" y1="735" x2="330" y2="735" stroke="#dc2626"/><text x="336" y="739">5 V</text>
+    <line x1="385" y1="735" x2="415" y2="735" stroke="#f59e0b"/><text x="421" y="739">3,3 V</text>
+    <line x1="480" y1="735" x2="510" y2="735" stroke="#b91c1c"/><text x="516" y="739">+7,4 V batterie</text>
+    <line x1="640" y1="735" x2="670" y2="735" stroke="#9333ea"/><text x="676" y="739">commande MOSFET</text>
+    <line x1="810" y1="735" x2="840" y2="735" stroke="#111"/><text x="846" y="739">GND</text>
+  </g>
+  <text x="30" y="760" font-size="11" fill="#777">Schéma logique (pas la disposition physique des broches). Les petits arcs = fils qui se croisent sans se toucher. Tous les GND sont reliés ensemble.</text>
+</svg>

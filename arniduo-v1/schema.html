@@ -43,8 +43,8 @@
 <tr><td>Charge +</td><td>+7,4 V (après interrupteur/fusible)</td></tr></table>
 </div>
 <div>
-<h2>Télémétrie ELRS (optionnel)</h2>
-<table><tr><th>Récepteur</th><th>Nano</th></tr>
+<h2>Télémétrie ELRS : RadioMaster RP1 (optionnel)</h2>
+<table><tr><th>RP1</th><th>Nano</th></tr>
 <tr><td>5V</td><td>5V</td></tr>
 <tr><td>GND</td><td>GND</td></tr>
 <tr><td>RX</td><td>D1 via 1 kΩ ; RX → 2 kΩ → GND</td></tr>
@@ -54,8 +54,8 @@
 
 <h2>Télémétrie ELRS : réglages</h2>
 <ul>
-  <li>Même version ELRS 3.x et même phrase d'association que le Micro TX au sol.</li>
-  <li>Baud du récepteur : <b>400000</b> (le Nano à 16 MHz ne fait pas 420000 exact).</li>
+  <li>RP1 : 5V sur le 5V du Nano. LED lente = attend le TX, fixe = lien établi. Même version ELRS 3.x et même phrase d'association que le Micro TX au sol.</li>
+  <li>Le Nano envoie à <b>400000</b> bauds (le 420000 par défaut du RP1 est inexact à 16 MHz). Si rien n'arrive au sol, régler le baud du RP1 à 400000 (non vérifié) ; le pad TX du RP1 reste libre.</li>
   <li>Compiler l'env <code>nano_elrs</code> : le port série sert au récepteur, plus de moniteur série. Débrancher le fil D1 pour téléverser.</li>
   <li>Trames CRSF : <code>0x09</code> altitude (dm + 10000), <code>0x07</code> vitesse verticale (cm/s), 5 de chaque par seconde.</li>
   <li>Côté sol : <code>sol/site_telemetrie.py</code> du projet télémétrie ELRS affiche altitude et vitesse.</li>

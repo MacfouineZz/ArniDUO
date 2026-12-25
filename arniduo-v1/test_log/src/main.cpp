@@ -1,7 +1,7 @@
 #include <Arduino.h>
 // Arniduo v1 - test : altitude + vitesse -> log.csv sur SD, et au choix :
 //   env "nano"      : affichage sur le moniteur serie (115200)
-//   env "nano_elrs" : telemetrie CRSF (400000 bauds) vers un recepteur ELRS branche sur D1
+//   env "nano_elrs" : telemetrie CRSF (400000 bauds) vers un RadioMaster RP1 branche sur D1
 // Branchements : SD CS=D10 (MOSI D11, MISO D12, SCK D13) | BMP280 SDA=A4, SCL=A5
 #include <SD.h>
 #include <Adafruit_BMP280.h>

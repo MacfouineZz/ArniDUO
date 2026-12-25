@@ -96,7 +96,7 @@
   <rect x="714" y="424" width="16" height="24" fill="#fff" stroke="#0d9488" stroke-width="2" rx="3"/>
   <text x="708" y="440" font-size="12" text-anchor="end" fill="#111">2 kΩ</text>
   <g stroke="#111" stroke-width="2"><line x1="714" y1="452" x2="730" y2="452"/><line x1="717" y1="456" x2="727" y2="456"/><line x1="720" y1="460" x2="724" y2="460"/></g>
-  <text x="810" y="404" font-size="13" font-weight="bold" text-anchor="middle" fill="#111">Récepteur ELRS</text>
+  <text x="810" y="404" font-size="13" font-weight="bold" text-anchor="middle" fill="#111">RadioMaster RP1</text>
   <text x="810" y="420" font-size="11" text-anchor="middle" fill="#555">RX ← D1 (via 1k / 2k)</text>
   <text x="810" y="436" font-size="11" text-anchor="middle" fill="#555">5V → 5V Nano</text>
   <text x="810" y="450" font-size="11" text-anchor="middle" fill="#555">GND → GND commun</text>

@@ -8,6 +8,7 @@ Ordinateur de bord de fusée sur plaque d'essai (sans PCB) : Arduino Nano, modul
 
 - [x] Schéma de câblage (`arniduo-v1/schema.html`)
 - [x] Test altitude + vitesse sur moniteur série et `log.csv` (SD)
+- [x] Télémétrie ELRS descendante (altitude + vitesse, code compilé, **pas encore testé en vrai**)
 - [ ] Test du MOSFET (en attente de la pièce)
 - [ ] Détection de l'apogée
 - [ ] Déclenchement de la charge
@@ -22,7 +23,8 @@ Ordinateur de bord de fusée sur plaque d'essai (sans PCB) : Arduino Nano, modul
 ## Utilisation
 
 1. Ouvrir `arniduo-v1/test_log/` dans VS Code avec PlatformIO.
-2. Upload, puis moniteur série à 115200.
+2. Env `nano` : Upload, puis moniteur série à 115200.
+3. Env `nano_elrs` : télémétrie CRSF à 400000 bauds vers un récepteur ELRS sur D1 (voir `schema.html`). Plus de moniteur série ; débrancher D1 pour téléverser. Le récepteur doit être réglé à 400000 bauds, même version ELRS et même phrase d'association que le TX au sol ; affichage avec `site_telemetrie.py` du projet télémétrie ELRS.
 
 ## Sécurité
 

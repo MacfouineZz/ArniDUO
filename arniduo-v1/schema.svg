@@ -83,6 +83,24 @@
   <text x="662" y="652" font-size="12" text-anchor="end" fill="#111">100 kΩ</text>
   <text x="662" y="666" font-size="10" text-anchor="end" fill="#555">(pull-down)</text>
 
+  <!-- ===== Télémétrie ELRS (turquoise) : Nano D1 (TX) -> RX du récepteur ===== -->
+  <rect x="740" y="385" width="140" height="72" rx="6" fill="#ccfbf1" stroke="#333" stroke-width="2"/>
+  <g stroke="#0d9488" stroke-width="2.5" fill="none">
+    <path d="M560 325 H640 V410 H740"/>
+    <line x1="722" y1="410" x2="722" y2="424"/>
+    <line x1="722" y1="448" x2="722" y2="452"/>
+  </g>
+  <circle cx="722" cy="410" r="4" fill="#0d9488"/>
+  <rect x="655" y="398" width="50" height="24" fill="#fff" stroke="#0d9488" stroke-width="2" rx="3"/>
+  <text x="680" y="414" font-size="12" text-anchor="middle" fill="#111">1 kΩ</text>
+  <rect x="714" y="424" width="16" height="24" fill="#fff" stroke="#0d9488" stroke-width="2" rx="3"/>
+  <text x="708" y="440" font-size="12" text-anchor="end" fill="#111">2 kΩ</text>
+  <g stroke="#111" stroke-width="2"><line x1="714" y1="452" x2="730" y2="452"/><line x1="717" y1="456" x2="727" y2="456"/><line x1="720" y1="460" x2="724" y2="460"/></g>
+  <text x="810" y="404" font-size="13" font-weight="bold" text-anchor="middle" fill="#111">Récepteur ELRS</text>
+  <text x="810" y="420" font-size="11" text-anchor="middle" fill="#555">RX ← D1 (via 1k / 2k)</text>
+  <text x="810" y="436" font-size="11" text-anchor="middle" fill="#555">5V → 5V Nano</text>
+  <text x="810" y="450" font-size="11" text-anchor="middle" fill="#555">GND → GND commun</text>
+
   <!-- ===== Étiquettes de broches ===== -->
   <g font-size="13" fill="#111">
     <!-- SD -->
@@ -105,6 +123,7 @@
       <text x="550" y="225">A5</text>
       <text x="550" y="255">3V3</text>
       <text x="550" y="285">GND</text>
+      <text x="550" y="330">D1</text>
       <text x="550" y="355">D3</text>
     </g>
     <!-- Nano bas -->
@@ -140,6 +159,7 @@
     <line x1="480" y1="735" x2="510" y2="735" stroke="#b91c1c"/><text x="516" y="739">+7,4 V batterie</text>
     <line x1="640" y1="735" x2="670" y2="735" stroke="#9333ea"/><text x="676" y="739">commande MOSFET</text>
     <line x1="810" y1="735" x2="840" y2="735" stroke="#111"/><text x="846" y="739">GND</text>
+    <line x1="880" y1="735" x2="910" y2="735" stroke="#0d9488"/><text x="916" y="739">ELRS</text>
   </g>
   <text x="30" y="760" font-size="11" fill="#777">Schéma logique (pas la disposition physique des broches). Les petits arcs = fils qui se croisent sans se toucher. Tous les GND sont reliés ensemble.</text>
 </svg>

@@ -42,7 +42,24 @@
 <tr><td>Source</td><td>GND commun</td></tr>
 <tr><td>Charge +</td><td>+7,4 V (après interrupteur/fusible)</td></tr></table>
 </div>
+<div>
+<h2>Télémétrie ELRS (optionnel)</h2>
+<table><tr><th>Récepteur</th><th>Nano</th></tr>
+<tr><td>5V</td><td>5V</td></tr>
+<tr><td>GND</td><td>GND</td></tr>
+<tr><td>RX</td><td>D1 via 1 kΩ ; RX → 2 kΩ → GND</td></tr>
+<tr><td>TX</td><td>non branché</td></tr></table>
 </div>
+</div>
+
+<h2>Télémétrie ELRS : réglages</h2>
+<ul>
+  <li>Même version ELRS 3.x et même phrase d'association que le Micro TX au sol.</li>
+  <li>Baud du récepteur : <b>400000</b> (le Nano à 16 MHz ne fait pas 420000 exact).</li>
+  <li>Compiler l'env <code>nano_elrs</code> : le port série sert au récepteur, plus de moniteur série. Débrancher le fil D1 pour téléverser.</li>
+  <li>Trames CRSF : <code>0x09</code> altitude (dm + 10000), <code>0x07</code> vitesse verticale (cm/s), 5 de chaque par seconde.</li>
+  <li>Côté sol : <code>sol/site_telemetrie.py</code> du projet télémétrie ELRS affiche altitude et vitesse.</li>
+</ul>
 
 <h2>Alimentation</h2>
 <ul>

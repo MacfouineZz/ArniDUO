@@ -1,5 +1,5 @@
 // Arniduo v1 : l'ordinateur de bord de la fusee.
-// Servo sur D5, LED sur D3, mesures enregistrees dans vol.csv sur la carte SD.
+// Servo sur D5, LED du Nano (L), mesures enregistrees dans vol.csv sur la carte SD.
 // Tout ce qui est apres // est un commentaire : l'Arduino ne le lit pas.
 //
 // Un programme Arduino a toujours deux parties :
@@ -17,12 +17,12 @@
 // ===================== LES REGLAGES (tu peux les changer) =====================
 // "const int" = un nombre entier qui ne change jamais pendant le programme.
 // Servo 360 degres : le nombre regle la VITESSE et le sens, pas l'angle.
-const int DEGRE_FERME = 90;    // avant l'ejection : 90 = arret
 const int DEGRE_OUVERT = 0;    // a l'ejection : 0 = a fond, 180 = a fond dans l'autre sens
 const int DUREE_SERVO = 2000;  // temps de rotation en millisecondes (2000 = 2 s)
 
 // ---- Les branchements (a changer si tu ressoudes ailleurs) ----
-const int LED = 3;             // D3
+const int LED = 13;            // la LED "L" du Nano (D13, partagee avec la carte SD)
+const int CLE = 2;             // D2 : interrupteur a cle vers GND (ferme = arme)
 const int PIN_SERVO = 5;       // D5 : fil signal du servo
 const int MPU = 0x68;          // adresse I2C du MPU6050 (accelerometre + gyro)
 
@@ -42,6 +42,7 @@ float pressionSol;             // pression au sol = altitude 0
 float vitesse, altAvant;       // vitesse en m/s, et altitude de la mesure d'avant
 unsigned long avant;           // heure du tour precedent (microsecondes)
 unsigned long derniereMesure;  // heure de la derniere mesure (millisecondes)
+bool armee = false;            // true quand la cle est tournee
 unsigned long heureEjection;   // heure de l'ejection (0 = pas encore)
 
 // ===================== LES PETITES FONCTIONS =====================
@@ -82,9 +83,9 @@ void dire(const char *message) {
 
 // ===================== SETUP : une fois a l'allumage =====================
 void setup() {
+  pinMode(CLE, INPUT_PULLUP);    // D2 lit LOW quand la cle la relie a GND
   pinMode(LED, OUTPUT);          // D3 est une sortie (elle envoie du courant)
-  servo.write(DEGRE_FERME);      // servo arrete
-  servo.attach(PIN_SERVO);       // le servo est branche sur D5
+  pinMode(PIN_SERVO, OUTPUT);    // pas de signal sur D5 = servo immobile
   Serial.begin(115200);          // liaison avec l'ordinateur (vitesse du moniteur)
   Wire.begin();                  // demarrer l'I2C
   Wire.setWireTimeout(3000, true);     // ne pas rester bloque si un fil bouge
@@ -115,6 +116,13 @@ void setup() {
 
 // ===================== LOOP : recommence sans arret =====================
 void loop() {
+  SPCR &= ~_BV(SPE);   // prete D13 a la LED ; la carte SD la reprend toute seule
+  // ---- La LED donne l'etat (millis() / 100 % 2 = change toutes les 100 ms) ----
+  if (!armee)                                 digitalWrite(LED, millis() % 2000 < 50); // pas armee : petit eclair
+  else if (phase == SOL)                      digitalWrite(LED, millis() / 100 % 2);  // armee : tres rapide
+  else if (phase == VOL || phase == FENETRE)  digitalWrite(LED, HIGH);                // en vol : fixe
+  else                                        digitalWrite(LED, millis() / 500 % 2);  // ejecte : lent
+
   // ---- A. Suivre la rotation de la fusee (le plus souvent possible) ----
   lireMPU();
   float dt = (micros() - avant) / 1000000.0;    // secondes depuis le dernier tour
@@ -134,6 +142,20 @@ void loop() {
   if (temps - derniereMesure < 100) return;     // pas encore l'heure : on repart
   derniereMesure = temps;
 
+  // ---- La cle : elle ne compte qu'au sol (en vol on reste arme) ----
+  bool cle = digitalRead(CLE) == LOW;
+  if (phase == SOL && cle != armee) {
+    armee = cle;
+    secousse = 0;                               // on oublie les secousses d'avant
+    if (armee) {                                // on refait le zero : FUSEE DEBOUT !
+      float force = sqrt(ax * ax + ay * ay + az * az);
+      x = x0 = ax / force;  y = y0 = ay / force;  z = z0 = az / force;
+      pressionSol = bmp.readPressure() / 100;
+      altAvant = 0;  vitesse = 0;
+      dire("ARMEE");
+    } else dire("DESARMEE");
+  }
+
   // ---- C. Les mesures ----
   float alt = bmp.readAltitude(pressionSol);    // altitude en metres
   // metres en 0,1 s x 10 = metres par seconde. Le 0.3 lisse les tremblements.
@@ -144,14 +166,14 @@ void loop() {
   float penche = acos(constrain(x * x0 + y * y0 + z * z0, -1, 1)) * RAD_TO_DEG;
 
   // ---- D. Arreter le servo apres DUREE_SERVO ----
-  if (heureEjection > 0 && temps - heureEjection > DUREE_SERVO) servo.write(DEGRE_FERME);
+  if (heureEjection > 0 && temps - heureEjection > DUREE_SERVO) servo.detach();   // coupe le signal
 
   // ---- E. Demander a apogee.h s'il faut ejecter ----
   int ancienne = phase;                         // on garde la phase d'avant
-  if (ejecter(temps, alt, g, penche)) {
+  if (armee && ejecter(temps, alt, g, penche)) {   // jamais sans la cle
+    servo.attach(PIN_SERVO);                    // on envoie le signal sur D5
     servo.write(DEGRE_OUVERT);                  // le servo tourne
     heureEjection = temps;
-    digitalWrite(LED, HIGH);                    // la LED s'allume
   }
   if (phase != ancienne) {                      // "!=" veut dire "different de"
     if (phase == VOL)     dire("DECOLLAGE");

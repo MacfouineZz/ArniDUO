@@ -8,9 +8,9 @@ Ordinateur de bord de fusée sur plaque d'essai (sans PCB) : Arduino Nano, modul
 
 0. Clé tournée au sol (fusée debout et immobile) : arme et refait le zéro. Sans clé, aucune éjection ; la clé est ignorée en vol.
 1. Décollage : secousse puis altitude qui monte.
-2. Fenêtre d'éjection (7 à 17 s en vol, 2 à 20 s en test) : éjecte si le nez passe sous l'horizontale, ou si la fusée redescend presque en chute libre.
+2. Fenêtre d'éjection (3 à 6,5 s en vol, 2 à 20 s en test) : éjecte si le nez passe sous l'horizontale, ou si la fusée redescend presque en chute libre.
 3. Sinon, éjection forcée à la fin de la fenêtre.
-4. Éjection : le servo (360°) tourne 2 s.
+4. Éjection : le servo (360°) tourne 50 ms (v2 ; 2 s en v1).
 
 | LED « L » | État |
 |---|---|
@@ -35,11 +35,13 @@ Ordinateur de bord de fusée sur plaque d'essai (sans PCB) : Arduino Nano, modul
 | Dossier | Rôle |
 |---|---|
 | `arniduo-v1/schema.html`, `schema.svg` | Schéma et tableaux de branchement |
-| `arniduo-v1/arniduo code/` | Code de l'ordinateur de bord (PlatformIO : Nano, BMP280, MPU6050, SD, apogée) ; `simulation/vol.cpp` règle la fenêtre |
+| `arniduo-v2/arniduo code v2/` | **Code actuel** (servo 50 ms, fenêtre 3 à 6,5 s) |
+| `bloc moteur/`, `bloc ordi/` | STL de la fusée, une version par dossier (à imprimer : moteur v3, ordi v5) |
+| `arniduo-v1/arniduo code/` | Ancien code (PlatformIO : Nano, BMP280, MPU6050, SD, apogée) ; `simulation/vol.cpp` règle la fenêtre |
 
 ## Utilisation
 
-1. Ouvrir `arniduo-v1/arniduo code/` dans VS Code avec PlatformIO.
+1. Ouvrir `arniduo-v2/arniduo code v2/` dans VS Code avec PlatformIO.
 2. Envoyer l'environnement `banc` (test à la main) ou `nano` (vol), puis moniteur série à 115200.
 3. Laisser la carte debout et immobile jusqu'à `PRET`.
 
